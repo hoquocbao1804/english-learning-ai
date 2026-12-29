@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnglishAI — Admin Panel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/base.css" />
+  <link rel="stylesheet" href="assets/css/pages/admin.css" />
+</head>
+
+<body class="page-admin admin-shell">
+  <aside class="admin-sidebar">
+    <a class="brand" href="dashboard.html">
+      <span class="brand-mark"><i class="fa-solid fa-brain"></i></span>
+      <span><strong>EnglishAI</strong><small>Admin Panel</small></span>
+    </a>
+
+    <nav class="admin-nav" aria-label="Admin navigation">
+      <p>Tổng quan</p>
+      <button class="admin-nav-item active" data-admin="dashboard"><i
+          class="fa-solid fa-chart-pie"></i><span>Dashboard</span></button>
+      <p>Quản lý</p>
+      <button class="admin-nav-item" data-admin="users"><i class="fa-solid fa-users"></i><span>Người
+          dùng</span></button>
+      <button class="admin-nav-item" data-admin="content"><i class="fa-solid fa-book-open"></i><span>Nội dung
+          học</span></button>
+      <button class="admin-nav-item" data-admin="ai"><i class="fa-solid fa-robot"></i><span>Hệ thống AI</span></button>
+      <p>Báo cáo</p>
+      <button class="admin-nav-item" data-admin="reports"><i class="fa-solid fa-chart-line"></i><span>Báo cáo & Thống
+          kê</span></button>
+    </nav>
+
+    <div class="sidebar-card">
+    </div>
+    <button class="back-btn" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i> Đăng xuất</button>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <div>
+        <h1 class="eyebrow">Dashboard</h1>
+        <h3 id="page-title">Tổng quan hệ thống EnglishAI</h3>
+      </div>
+      <div class="topbar-actions">
+        <label class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input id="globalSearch"
+            placeholder="Tìm kiếm nhanh..." /></label>
+        <button class="icon-btn"><i class="fa-regular fa-bell"></i><span></span></button>
+        <div class="admin-profile">
+          <div class="avatar">A</div>
+          <div><strong>Super Admin</strong><small>admin@englishai.vn</small></div><i
+            class="fa-solid fa-chevron-down"></i>
+        </div>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <section class="admin-section active" data-section="dashboard" data-title="Dashboard tổng quan">
+        <div class="section-intro">
+          <div>
+          </div><button class="primary-btn"><i class="fa-solid fa-download"></i> Xuất báo cáo</button>
+        </div>
+        <div class="kpi-grid">
+          <article class="kpi-card"><span class="kpi-icon blue"><i class="fa-solid fa-users"></i></span><p>Tổng người dùng</p><h2 id="kpiTotalUsers">—</h2></article>
+          <article class="kpi-card"><span class="kpi-icon teal"><i class="fa-solid fa-book-open"></i></span><p>Tổng bài học</p><h2 id="kpiTotalLessons">—</h2></article>
+          <article class="kpi-card"><span class="kpi-icon purple"><i class="fa-solid fa-file-lines"></i></span><p>Tổng tài liệu</p><h2 id="kpiTotalDocuments">—</h2></article>
+          <article class="kpi-card"><span class="kpi-icon orange"><i class="fa-solid fa-star"></i></span><p>Tổng đánh giá</p><h2 id="kpiTotalReviews">—</h2></article>
+          <article class="kpi-card"><span class="kpi-icon teal"><i class="fa-solid fa-list-check"></i></span><p>Kết quả bài tập</p><h2 id="kpiExerciseResults">—</h2></article>
+        </div>
+
+        <div class="grid-2 stack-vertical">
+          <article class="panel chart-panel" hidden>
+            <div class="panel-head">
+              <div>
+                <h3>Tăng trưởng học tập</h3>
+                <p>7 ngày gần đây</p>
+              </div><span class="chip">Live</span>
+            </div>
+            <div class="bar-chart">
+
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Người dùng đăng ký gần đây</h3>
+                <p>Danh sách học viên mới</p>
+              </div><button class="ghost-btn" data-goto="users">Xem tất cả</button>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Người dùng</th>
+                    <th>Email</th>
+                    <th>Trình độ</th>
+                    <th>Ngày</th>
+                  </tr>
+                </thead>
+                <tbody id="recentUsers"></tbody>
+              </table>
+            </div>
+            <div class="admin-pagination" id="dashboardPagination"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-section" data-section="users" data-title="Quản lý người dùng">
+        <div class="filter-card"><label><i class="fa-solid fa-magnifying-glass"></i><input id="userSearch"
+              placeholder="Tìm tên hoặc email..." /></label><select id="levelFilter">
+            <option>Tất cả</option>
+            <option>BEGINNER</option>
+            <option>RECOGNITION</option>
+          </select></div>
+        <article class="panel">
+          <div class="table-wrap">
+            <table class="data-table user-table">
+              <thead>
+                <tr>
+                  <th></th>
+                  <th>Người dùng</th>
+                  <th>Email</th>
+                  <th>Trình độ</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Ngày đăng ký</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="usersTable"></tbody>
+            </table>
+          </div>
+          <div class="admin-pagination" id="usersPagination"></div>
+        </article>
+      </section>
+
+      <section class="admin-section" data-section="content" data-title="Quản lý nội dung học">
+        <p class="sub">Quản lý lesson, vocabulary, grammar và exercise theo trình độ.</p>
+        <div class="content-tabs">
+          <button data-content-type="units">Units</button>
+          <button class="active" data-content-type="lessons">Lessons</button>
+          <button data-content-type="vocabulary">Vocabulary</button>
+          <button data-content-type="grammar">Grammar</button>
+          <button data-content-type="exercises">Exercises</button>
+          <button data-content-type="documents">System documents</button>
+        </div>
+        <div class="content-grid">
+          <article class="panel" style="grid-column: 1 / -1;">
+            <div class="panel-head">
+              <div>
+                <h3 id="contentPanelTitle">Bài học</h3>
+                <p id="contentPanelDescription">Quản lý lesson, vocabulary, grammar và exercise</p>
+              </div>
+              <div class="panel-actions">
+                <label class="search-box" style="min-width:260px"><i class="fa-solid fa-magnifying-glass"></i><input id="contentSearch" placeholder="Tìm kiếm..." /></label>
+                <button class="ghost-btn" id="addUnitBtn"><i class="fa-solid fa-layer-group"></i> Thêm Unit</button>
+                <button class="ghost-btn" id="uploadSystemDocumentBtn"><i class="fa-solid fa-file-arrow-up"></i> Upload tài liệu hệ thống</button>
+                <button class="primary-btn" id="addContentBtn"><i class="fa-solid fa-plus"></i> Thêm mục đang chọn</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table lessons-table">
+                <thead id="contentTableHead"></thead>
+                <tbody id="contentTableBody"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="admin-section" data-section="ai" data-title="Hệ thống AI">
+        <div class="kpi-grid five">
+          <article class="kpi-card"><span class="kpi-icon blue"><i class="fa-solid fa-brain"></i></span>
+            <p>Model hoạt động</p>
+            <h2 id="aiActiveModels">—</h2>
+          </article>
+          <article class="kpi-card"><span class="kpi-icon teal"><i class="fa-solid fa-file-lines"></i></span>
+            <p>Tài liệu xử lý</p>
+            <h2 id="aiProcessedDocuments">—</h2>
+          </article>
+          <article class="kpi-card"><span class="kpi-icon purple"><i class="fa-solid fa-bolt"></i></span>
+            <p>Truy vấn hôm nay</p>
+            <h2 id="aiQueriesToday">—</h2>
+          </article>
+          <article class="kpi-card"><span class="kpi-icon green"><i class="fa-solid fa-clock"></i></span>
+            <p>Phản hồi TB</p>
+            <h2 id="aiResponseTime">Local</h2>
+          </article>
+          <article class="kpi-card"><span class="kpi-icon orange"><i class="fa-solid fa-database"></i></span>
+            <p>Vector docs</p>
+            <h2 id="aiVectorDocs">—</h2>
+          </article>
+        </div>
+        <div class="grid-2">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Trạng thái Model AI</h3><button class="ghost-btn" id="refreshModels"><i class="fa-solid fa-rotate"></i> Làm mới</button>
+            </div>
+            <div id="modelList" class="model-list"></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div>
+                <h3>Truy vấn AI theo giờ</h3>
+                <p>Hôm nay</p>
+              </div><span class="chip green">Live</span>
+            </div>
+            <div class="line-chart"><svg viewBox="0 0 500 220" preserveAspectRatio="none">
+                <polyline points="0,180 60,188 120,150 180,82 240,35 300,60 360,92 420,138 500,170" fill="none"
+                  stroke="#2563eb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M0,180 L60,188 L120,150 L180,82 L240,35 L300,60 L360,92 L420,138 L500,170 L500,220 L0,220 Z"
+                  fill="rgba(37,99,235,.10)" />
+              </svg></div>
+          </article>
+        </div>
+        <article class="panel">
+          <div class="panel-head">
+            <div>
+              <h3>Cài đặt hành vi AI</h3>
+              <p>Kiểm soát cách AI phản hồi và xử lý dữ liệu</p>
+            </div>
+          </div>
+          <div class="toggle-list" id="aiSettings"></div>
+        </article>
+      </section>
+
+      <section class="admin-section" data-section="reports" data-title="Báo cáo & Thống kê">
+        <div class="report-kpi-grid">
+          <article class="report-kpi"><span ></span><strong id="kpiSessions">--</strong><small>Phiên học tháng này</small></article>
+          <article class="report-kpi"><span></span><strong id="kpiCompletion">--</strong><small>Tỷ lệ hoàn thành</small></article>
+          <article class="report-kpi"><span></i></span><strong id="kpiNewLearners">--</strong><small>Người học mới</small></article>
+          <article class="report-kpi"><span></span><strong id="kpiMinutes">--</strong><small>Thời gian học TB/ngày</small></article>
+        </div>
+
+        <article class="report-panel report-wide">
+          <div class="report-head"><div><h3>Hoạt động học tập</h3><p>Phiên học & mức độ hoàn thành bài học</p></div><div class="report-actions"><button class="active" data-report-range="day">Ngày</button><button data-report-range="week">Tuần</button><button data-report-range="month">Tháng</button><button class="export"><i class="fa-solid fa-download"></i> Xuất báo cáo</button></div></div>
+          <div class="report-chart" id="reportChart"></div>
+          <div class="report-legend"><span><i class="blue"></i> Phiên học</span><span><i class="teal"></i> Hoàn thành</span><span><i class="lavender"></i> Người mới</span></div>
+        </article>
+
+        <div class="report-bottom-grid">
+          <article class="report-panel"><h3>Mức độ hoàn thành bài học</h3><div class="donut-wrap"><div class="donut-chart"></div><div class="donut-labels" id="lessonCompletionList"></div></div></article>
+          <article class="report-panel"><h3>Phân bố trình độ người học</h3><div class="level-bars" id="levelDistributionList"></div></article>
+        </div>
+      </section>
+
+      <section class="admin-section" data-section="settings" data-title="Cài đặt hệ thống">
+        <div class="settings-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Bảo mật & API</h3>
+            </div>
+            <div class="empty-state"><p>Backend chưa có API đọc/ghi cấu hình hệ thống. Cấu hình nhạy cảm chỉ được lấy từ biến môi trường phía server và không hiển thị trên frontend.</p></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <h3>Quyền riêng tư dữ liệu</h3>
+            </div>
+            <div class="toggle-list"><button class="toggle-row active"><span><strong>Lưu lịch sử học
+                    tập</strong><small>Phục vụ thống kê tiến độ</small></span><i></i></button><button
+                class="toggle-row active"><span><strong>Giới hạn dữ liệu AI</strong><small>Chỉ dùng tài liệu được cấp
+                    phép</small></span><i></i></button><button class="toggle-row"><span><strong>Auto fallback kiến thức
+                    nền</strong><small>Tắt để đảm bảo cá nhân hóa</small></span><i></i></button></div>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-overlay" id="userModal">
+    <div class="modal"><button class="modal-close" id="closeUserModal">×</button>
+      <h3>Thêm người dùng mới</h3>
+      <p>Backend hiện chưa có API tạo người dùng từ Admin. Không có dữ liệu nào được lưu từ modal này.</p>
+      <button class="primary-btn" type="button" disabled>Chưa hỗ trợ</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay lesson-modal-overlay" id="lessonModal">
+    <div class="modal lesson-modal">
+      <button class="modal-close" id="closeLessonModal" type="button">×</button>
+      <h3 id="lessonModalTitle">Thêm bài học mới</h3>
+      <p>Upload file bài học và chọn trạng thái. Đã xuất bản sẽ hiện ngay với người dùng, bản nháp chỉ admin thấy.</p>
+      <form id="lessonForm" class="lesson-form">
+        <input type="hidden" name="id" />
+        <div class="form-row">
+          <label>Thuộc Unit<select class="form-input" name="unitId" required>
+            <option value="">-- Chọn Unit --</option>
+          </select></label>
+          <label>Thứ tự bài<input class="form-input" name="sortOrder" type="number" min="1" value="1" required /></label>
+        </div>
+        <label>Tiêu đề<input class="form-input" name="title" required placeholder="VD: Present Simple" /></label>
+        <label>Mô tả<textarea class="form-input" name="description" placeholder="Mô tả ngắn cho bài học"></textarea></label>
+        <label>Mục tiêu bài học<textarea class="form-input" name="objective" placeholder="Objective"></textarea></label>
+        <div class="form-row">
+          <label>Loại bài học<select class="form-input" name="lessonType">
+            <option value="VOCABULARY">Vocabulary</option>
+            <option value="GRAMMAR">Grammar</option>
+            <option value="READING">Reading</option>
+            <option value="LISTENING">Listening</option>
+            <option value="WRITING">Writing</option>
+            <option value="SPEAKING">Speaking</option>
+          </select></label>
+          <label>Trình độ<select class="form-input" name="level">
+            <option value="BEGINNER">BEGINNER</option>
+            <option value="RECOGNITION">RECOGNITION</option>
+          </select></label>
+        </div>
+        <div class="form-row">
+          <label>Thời lượng (phút)<input class="form-input" name="estimatedMinutes" type="number" min="1" value="15" /></label>
+          <label>Điểm đạt (%)<input class="form-input" name="passingScore" type="number" min="0" max="100" step="0.01" value="60" /></label>
+        </div>
+        <label>Nội dung<textarea class="form-input" name="content" rows="6" placeholder="Nhập nội dung bài học hoặc để trống nếu file text sẽ tự đưa vào nội dung."></textarea></label>
+        <label>Video bài học (không bắt buộc)
+          <input class="form-input" name="videoUrl" type="url" placeholder="YouTube, Google Drive hoặc link trực tiếp .mp4/.webm" />
+          <small>Dán URL video: Google Drive, YouTube hoặc file MP4/WebM trực tiếp. Với Google Drive, hãy bật quyền Anyone with the link - Viewer.</small>
+        </label>
+        <div class="form-row">
+          <label>Trạng thái<select class="form-input" name="status">
+            <option value="PUBLISHED">Đã xuất bản</option>
+            <option value="DRAFT">Bản nháp</option>
+          </select></label>
+          <label>File đính kèm<input class="form-input" name="file" type="file" /></label>
+        </div>
+        <label class="remove-file-row"><input type="checkbox" name="removeFile" /> Xóa file cũ khỏi bài học này</label>
+        <div id="currentFileInfo" class="current-file-info"></div>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="cancelLessonBtn">Hủy</button>
+          <button type="submit" class="primary-btn"><i class="fa-solid fa-floppy-disk"></i> Lưu bài học</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/pages/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EnglishAI – Đăng Ký</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/pages/register.css" />
+  <style>
+    .placement-box{margin:16px 0;padding:16px;border:1px solid #e4e8f0;border-radius:16px;background:#fff}
+    .placement-box.hidden{display:none}
+    .placement-head h3{margin:0 0 6px;font-size:18px}
+    .placement-head p{margin:0 0 14px;color:#64748b;font-size:14px;line-height:1.5}
+    .placement-question{padding:12px 0;border-top:1px solid #eef2f7}
+    .placement-question:first-child{border-top:0}
+    .placement-question p{margin:0 0 8px;font-weight:700}
+    .placement-options{display:grid;gap:8px}
+    .placement-options label{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid #e4e8f0;border-radius:10px;cursor:pointer}
+    .placement-result{margin:12px 0 0;font-weight:700;color:#166534}
+  </style>
+</head>
+<body class="page-register">
+  <!-- Background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="page-wrapper">
+    <!-- LEFT PANEL -->
+    <aside class="side-panel register-panel">
+      <a href="#" class="logo">
+        <span class="logo-icon">🌍</span>
+        <span class="logo-text">EnglishAI</span>
+      </a>
+      <div class="side-content">
+        <div class="badge badge-green"> Dùng hoàn toàn miễn phí </div>
+        <h1 class="side-title">Bắt đầu hành trình <em>ngôn ngữ</em> của bạn</h1>
+        <p class="side-sub">Tạo tài khoản miễn phí và khám phá phương pháp học hiệu quả được chứng minh khoa học.</p>
+
+        <ul class="benefit-list">
+          <li>
+            <div class="benefit-icon">🎯</div>
+            <div>
+              <strong>Lộ trình cá nhân hóa</strong>
+              <span>Phù hợp với trình độ và mục tiêu của bạn</span>
+            </div>
+          </li>
+          <li>
+            <div class="benefit-icon">📁</div>
+            <div>
+              <strong>tài liệu học tập bằng AI</strong>
+              <span>Luyện phát âm chuẩn như người bản ngữ</span>
+            </div>
+          </li>
+          <li>
+            <div class="benefit-icon">📱</div>
+            <div>
+              <strong>Học mọi lúc, mọi nơi</strong>
+              <span>Chỉ cần 15 phút mỗi ngày là đủ</span>
+            </div>
+          </li>
+          <li>
+            <div class="benefit-icon">🏆</div>
+            <div>
+              <strong>Lộ trình theo trình độ</strong>
+              <span>Dựa trên dữ liệu học tập của tài khoản</span>
+            </div>
+          </li>
+        </ul>
+
+        <div class="stars-row">
+          <span class="stars">★★★★★</span>
+          <span class="stars-label">Đánh giá thật được duyệt trong hệ thống</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="form-panel">
+      <div class="form-card" id="registerCard">
+        <div class="form-header">
+          <h2>Tạo tài khoản </h2>
+          <p>Miễn phí. Bắt đầu ngay!</p>
+        </div>
+
+        <div class="social-btns">
+          <div id="googleRegisterButton" class="google-register-button" aria-label="Đăng ký với Google"></div>
+        </div>
+
+        <div class="divider"><span>hoặc</span></div>
+
+        <!-- Step indicator -->
+        <div class="steps">
+          <div class="step active" data-step="1">
+            <div class="step-dot">1</div>
+            <span>Thông tin</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" data-step="2">
+            <div class="step-dot">2</div>
+            <span>Mật khẩu</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step" data-step="3">
+            <div class="step-dot">3</div>
+            <span>Trình độ</span>
+          </div>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <!-- STEP 1 -->
+          <div class="form-step active" id="step1">
+            <div class="field-group">
+              <label for="regName">Họ và tên</label>
+              <div class="input-wrap">
+                <span class="input-icon">👤</span>
+                <input type="text" id="regName" placeholder="Nguyễn Văn A" autocomplete="name"/>
+              </div>
+              <span class="field-error" id="regNameErr"></span>
+            </div>
+            <div class="field-group">
+              <label for="regEmail">Email</label>
+              <div class="input-wrap">
+                <span class="input-icon">✉️</span>
+                <input type="email" id="regEmail" placeholder="ten@email.com" autocomplete="email"/>
+              </div>
+              <span class="field-error" id="regEmailErr"></span>
+            </div>
+            <button type="button" class="btn-primary" id="nextBtn1">
+              Tiếp tục <span class="arrow">→</span>
+            </button>
+          </div>
+
+          <!-- STEP 2 -->
+          <div class="form-step" id="step2">
+            <div class="field-group">
+              <label for="regPassword">Mật khẩu</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔒</span>
+                <input type="password" id="regPassword" placeholder="Tối thiểu 8 ký tự"/>
+                <button type="button" class="toggle-pw" data-target="regPassword">👁</button>
+              </div>
+              <div class="pw-strength" id="pwStrength">
+                <div class="pw-bar"><div class="pw-fill" id="pwFill"></div></div>
+                <span id="pwLabel">Nhập mật khẩu</span>
+              </div>
+              <span class="field-error" id="regPasswordErr"></span>
+            </div>
+            <div class="field-group">
+              <label for="regConfirm">Xác nhận mật khẩu</label>
+              <div class="input-wrap">
+                <span class="input-icon">🔐</span>
+                <input type="password" id="regConfirm" placeholder="Nhập lại mật khẩu"/>
+                <button type="button" class="toggle-pw" data-target="regConfirm">👁</button>
+              </div>
+              <span class="field-error" id="regConfirmErr"></span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="backBtn2">← Quay lại</button>
+              <button type="button" class="btn-primary flex-1" id="nextBtn2">Tiếp tục →</button>
+            </div>
+          </div>
+
+          <!-- STEP 3 -->
+          <div class="form-step" id="step3">
+            <div class="field-group">
+              <label>Ngôn ngữ bạn học </label>
+              <div class="lang-grid" id="langGrid">
+                <button type="button" class="lang-btn" data-lang="english">Tiếng Anh</button>
+              </div>
+              <span class="field-error" id="langErr"></span>
+            </div>
+            <div class="field-group">
+              <label>Trình độ hiện tại</label>
+              <div class="level-btns" id="levelBtns">
+                <button type="button" class="level-btn" data-level="BEGINNER" data-source="DIRECT_CHOICE">Mới bắt đầu</button>
+                <button type="button" class="level-btn" data-level="RECOGNITION" data-source="DIRECT_CHOICE">Cơ bản</button>
+                <button type="button" class="level-btn" data-level="PLACEMENT_TEST" data-source="PLACEMENT_TEST">Kiểm tra trình độ nếu bạn không biết</button>
+              </div>
+              <span class="field-error" id="levelErr"></span>
+            </div>
+
+            <div class="placement-box hidden" id="placementBox">
+              <div class="placement-head">
+                <h3>Bài kiểm tra trình độ</h3>
+                <p>Trả lời 20 câu. Đúng từ 12 câu trở lên sẽ được xếp vào nhóm <strong>RECOGNITION (Cơ bản)</strong>, còn lại là <strong>BEGINNER</strong>.</p>
+              </div>
+              <div id="placementQuestions"></div>
+              <button type="button" class="btn-secondary" id="submitPlacementBtn">Chấm điểm</button>
+              <p class="placement-result" id="placementResult"></p>
+            </div>
+
+            <div class="field-group">
+              <label class="checkbox-label terms-check">
+                <input type="checkbox" id="agreeTerms"/>
+                <span class="checkmark"></span>
+                Tôi đồng ý với <a href="#" class="link-accent">Điều khoản dịch vụ</a> và <a href="#" class="link-accent">Chính sách bảo mật</a>
+              </label>
+              <span class="field-error" id="termsErr"></span>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn-secondary" id="backBtn3">← Quay lại</button>
+              <button type="submit" class="btn-primary flex-1" id="registerBtn">
+                <span class="btn-text">Tạo tài khoản</span>
+                <span class="btn-loader hidden"></span>
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="form-footer">
+          Đã có tài khoản?
+          <a href="login.html" class="link-accent">Đăng nhập</a>
+        </div>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-card hidden" id="registerSuccess">
+        <div class="success-icon">🎊</div>
+        <h3>Tài khoản đã được tạo!</h3>
+        <p>Chào mừng bạn đến với EnglishAI.</p>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+    </main>
+  </div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="assets/js/core/api.js"></script>
+<script src="assets/js/pages/register.js"></script>
+</body>
+</html>

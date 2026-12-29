@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EnglishAI — Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="assets/css/base.css" rel="stylesheet"/>
+<link href="assets/css/components/header.css" rel="stylesheet"/>
+<link href="assets/css/components/footer.css" rel="stylesheet"/>
+<link href="assets/css/pages/dashboard.css" rel="stylesheet"/>
+</head>
+<body class="page-dashboard">
+<div id="site-header"></div>
+<main>
+<section class="section dashboard-section">
+<div class="container">
+  <div class="dashboard-head">
+    <div>
+      <h2 id="dashboard-greeting">Dashboard học tập</h2>
+      <p id="dashboard-subtitle" class="muted">Đang tải dữ liệu học tập...</p>
+    </div>
+    <div class="dashboard-actions">
+      <div class="range-selector" aria-label="Khoảng thời gian">
+        <button class="range-btn" data-range="day">Hôm nay</button>
+        <button class="range-btn active" data-range="week">7 ngày</button>
+        <button class="range-btn" data-range="month">30 ngày</button>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="window.location.href='learning.html'">Tiếp tục học</button>
+    </div>
+  </div>
+
+  <div id="dashboard-error" class="dashboard-error" hidden></div>
+
+  <div class="stats-grid" id="stats-grid">
+    <article class="stat-card"><span class="stat-icon">✅</span><div><div class="muted">Bài đã hoàn thành</div><strong id="stat-lessons">--</strong></div></article>
+    <article class="stat-card"><span class="stat-icon">⏱️</span><div><div class="muted">Phút học</div><strong id="stat-minutes">--</strong></div></article>
+    <article class="stat-card"><span class="stat-icon">📝</span><div><div class="muted">Bài tập đã làm</div><strong id="stat-exercises">--</strong></div></article>
+    <article class="stat-card"><span class="stat-icon">🎯</span><div><div class="muted">Tỷ lệ trả lời đúng</div><strong id="stat-correct-rate">--</strong></div></article>
+    <article class="stat-card"><span class="stat-icon">⭐</span><div><div class="muted">Điểm trung bình</div><strong id="stat-average-score">--</strong></div></article>
+    <article class="stat-card"><span class="stat-icon">📚</span><div><div class="muted">Learning level</div><strong id="stat-level">--</strong></div></article>
+    <article class="stat-card"><span class="stat-icon">🔥</span><div><div class="muted">Chuỗi ngày học</div><strong id="stat-streak">--</strong></div></article>
+  </div>
+
+  <div class="dashboard-main-grid">
+    <article class="dash-card">
+      <div class="card-head">
+        <div><h3>Tiến độ tổng</h3><p class="muted">Tính trên các bài đã publish phù hợp learning level</p></div>
+        <strong id="overall-progress-label">--%</strong>
+      </div>
+      <div class="overall-track"><div id="overall-progress-bar" class="overall-fill"></div></div>
+      <p id="overall-progress-detail" class="progress-detail">-- / -- bài học</p>
+    </article>
+
+    <article class="dash-card">
+      <div class="card-head">
+        <div><h3>Thời gian học 7 ngày gần nhất</h3><p class="muted">Dữ liệu thật từ lịch sử học hoặc thống kê ngày</p></div>
+        <strong id="chart-total">-- phút</strong>
+      </div>
+      <div id="study-chart" class="bar-chart" aria-label="Biểu đồ thời gian học 7 ngày"></div>
+    </article>
+  </div>
+
+  <article class="dash-card recent-card">
+    <div class="card-head">
+      <div><h3>5 hoạt động gần đây</h3><p class="muted">Bài học, bài tập và lịch sử học gần nhất</p></div>
+    </div>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead><tr><th>Hoạt động</th><th>Loại</th><th>Điểm / tiến độ</th><th>Thời lượng</th><th>Thời gian</th></tr></thead>
+        <tbody id="recent-activity-body"><tr><td colspan="5" class="empty-cell">Đang tải...</td></tr></tbody>
+      </table>
+    </div>
+  </article>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+<div class="modal-overlay" id="modal-logout">
+<div class="modal">
+<h3>Đăng xuất?</h3>
+<p>Bạn sẽ được chuyển về trang chủ. Tiến độ học tập của bạn đã được lưu tự động.</p>
+<div class="modal-actions">
+<button class="btn btn-ghost" data-close-modal="modal-logout">Hủy</button>
+<button class="btn btn-danger" onclick="performLogout()">Đăng xuất</button>
+</div>
+</div>
+</div>
+<div class="toast-container" id="toast-container"></div>
+<script src="assets/js/core/api.js"></script>
+<script src="assets/js/core/includes.js"></script>
+<script src="assets/js/core/utils.js"></script>
+<script src="assets/js/core/main.js"></script>
+<script src="assets/js/pages/dashboard.js"></script>
+</body>
+</html>

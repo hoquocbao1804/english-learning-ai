@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EnglishAI — Bài tập</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/header.css">
+    <link rel="stylesheet" href="assets/css/pages/learning-redesign.css">
+</head>
+
+<body class="learning-page">
+    <div data-include="assets/partials/header.html"></div>
+    <main class="learning-main">
+        <section class="learn-hero"><span class="hero-tag">📝 Luyện tập mỗi ngày</span>
+            <h1>Bài tập tương tác cho từ vựng, ngữ pháp, nghe và dịch</h1>
+            <p>Trang bài tập mới tập trung vào trải nghiệm luyện nhanh: lọc dạng bài, theo dõi tiến độ và vào bài bằng
+                một cú click.</p>
+            <div class="hero-actions"><a class="learn-btn primary" href="#exercisesGrid">🚀 Bắt đầu luyện</a><a
+                    class="learn-btn ghost" href="vocabulary.html">📖 Ôn từ vựng</a></div>
+        </section>
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🧩</div>
+                <div>
+                    <div class="stat-value" id="practiceTotalExercises">--</div>
+                    <div class="stat-label">Bài tập</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div>
+                    <div class="stat-value" id="practiceCompletedExercises">--</div>
+                    <div class="stat-label">Đã hoàn thành</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div>
+                    <div class="stat-value" id="practiceAccuracy">--</div>
+                    <div class="stat-label">Độ chính xác</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div>
+                    <div class="stat-value" id="practicePoints">--</div>
+                    <div class="stat-label">Điểm luyện</div>
+                </div>
+            </div>
+        </section>
+        <section class="toolbar">
+            <div class="search-box"><input data-search placeholder="Tìm bài tập theo tên, dạng bài..."></div>
+            <div class="filter-group">
+                <div class="filter-label">Dạng bài</div>
+                <div class="badge-row"><button class="chip active" data-filter="all">Tất cả</button><button class="chip"
+                        data-filter="Từ vựng">Từ vựng</button><button class="chip" data-filter="Ngữ pháp">Ngữ
+                        pháp</button><button class="chip" data-filter="Nghe">Nghe</button><button class="chip"
+                        data-filter="Dịch">Dịch</button></div>
+            </div>
+        </section>
+        <div class="section-title">
+            <div>
+                <h2>Kho bài tập</h2>
+            </div>
+        </div>
+        <section id="exercisesGrid" class="card-grid"></section>
+    </main>
+    <script src="assets/js/core/includes.js"></script>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/pages/practice.js"></script>
+</body>
+
+</html>

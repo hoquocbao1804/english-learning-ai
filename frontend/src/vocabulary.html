@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>EnglishAI — Từ vựng</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/header.css">
+    <link rel="stylesheet" href="assets/css/pages/learning-redesign.css">
+</head>
+
+<body class="learning-page">
+    <div data-include="assets/partials/header.html"></div>
+    <main class="learning-main">
+        <section class="learn-hero"><span class="hero-tag">📖 Kho từ vựng</span>
+            <h1>Tra cứu và lọc từ vựng từ dữ liệu hệ thống</h1>
+            <p>Danh sách từ vựng được tải trực tiếp từ backend. Tính năng lưu từ yêu thích chưa có API nên không giả lập bằng localStorage.</p>
+            <div class="hero-actions"><a class="learn-btn primary" href="#vocabGrid">🔎 Tra cứu ngay</a></div>
+        </section>
+        <section class="toolbar">
+            <div class="search-box"><input id="vocabSearch" placeholder="Tìm từ vựng bằng tiếng Anh hoặc tiếng Việt...">
+            </div>
+            <div class="two-col">
+                <div class="filter-group">
+                    <div class="filter-label">Chủ đề</div>
+                    <div class="badge-row"><button class="chip active" data-vocab="all">Tất cả</button><button
+                            class="chip" data-vocab="Giao tiếp">Giao tiếp</button><button class="chip"
+                            data-vocab="Học thuật">Học thuật</button><button class="chip" data-vocab="Công việc">Công
+                            việc</button><button class="chip" data-vocab="Du lịch">Du lịch</button><button class="chip"
+                            data-vocab="Công nghệ">Công nghệ</button></div>
+                </div>
+                <div class="filter-group">
+                    <div class="filter-label">Cấp độ</div>
+                    <div class="badge-row"><button class="chip" data-vocab="A1">A1</button><button class="chip"
+                            data-vocab="A2">A2</button><button class="chip" data-vocab="B1">B1</button><button
+                            class="chip" data-vocab="B2">B2</button><button class="chip" data-vocab="C1">C1</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="section-title">
+            <div>
+                <h2>Danh sách từ vựng</h2>
+                <p>Click “Xem ví dụ” để mở câu mẫu và bản dịch.</p>
+            </div>
+        </div>
+        <section id="vocabGrid" class="vocab-grid"></section>
+    </main>
+    <script src="assets/js/core/includes.js"></script>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/pages/vocabulary.js"></script>
+</body>
+
+</html>

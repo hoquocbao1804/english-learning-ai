@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnglishAI — Chọn trình độ đầu vào</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/pages/onboarding.css" />
+</head>
+<body>
+  <main class="onboarding-shell">
+    <section class="onboarding-card">
+      <div class="eyebrow">Bước đầu tiên</div>
+      <h1>Chọn cách xác định trình độ</h1>
+      <p class="lead">EnglishAI chỉ hỏi bước này một lần. Sau khi lưu trình độ, những lần đăng nhập Google/Facebook sau bạn sẽ vào thẳng hệ thống.</p>
+
+      <div class="choice-grid" id="choiceGrid">
+        <button class="choice-card" id="choosePlacement" type="button">
+          <span class="choice-icon">📝</span>
+          <strong>Làm bài kiểm tra đầu vào</strong>
+          <span>20 câu hiện có của EnglishAI. Từ 12 câu đúng trở lên → Cơ bản.</span>
+        </button>
+        <button class="choice-card" id="chooseManual" type="button">
+          <span class="choice-icon">🎯</span>
+          <strong>Tự chọn trình độ</strong>
+          <span>Chọn nhanh Mới bắt đầu hoặc Cơ bản.</span>
+        </button>
+      </div>
+
+      <section class="panel hidden" id="manualPanel">
+        <div class="panel-head">
+          <button class="back-link" type="button" data-back>← Quay lại</button>
+          <h2>Tự chọn trình độ</h2>
+        </div>
+        <div class="manual-levels">
+          <button class="level-option" type="button" data-level="BEGINNER">
+            <strong>Mới bắt đầu</strong><span>BEGINNER</span>
+          </button>
+          <button class="level-option" type="button" data-level="RECOGNITION">
+            <strong>Cơ bản</strong><span>RECOGNITION</span>
+          </button>
+        </div>
+        <p class="status" id="manualStatus"></p>
+      </section>
+
+      <section class="panel hidden" id="placementPanel">
+        <div class="panel-head">
+          <button class="back-link" type="button" data-back>← Quay lại</button>
+          <h2>Bài kiểm tra đầu vào</h2>
+        </div>
+        <p class="rule">Trả lời đủ 20 câu. <strong>12–20 câu đúng → RECOGNITION</strong>; dưới 12 câu → BEGINNER.</p>
+        <div id="placementQuestions"></div>
+        <button class="primary-btn" id="submitPlacement" type="button">Nộp bài và lưu trình độ</button>
+        <p class="status" id="placementStatus"></p>
+      </section>
+    </section>
+  </main>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/pages/onboarding.js"></script>
+</body>
+</html>

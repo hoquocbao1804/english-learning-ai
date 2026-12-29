@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EnglishAI — Học tập</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components/header.css">
+  <link rel="stylesheet" href="assets/css/components/footer.css">
+  <link rel="stylesheet" href="assets/css/pages/learning.css">
+</head>
+<body class="page-learning">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="learning-hero">
+      <div class="container learning-hero-grid">
+        <div>
+          <span class="learning-badge">Menu học tập</span>
+          <h1>Học từ dữ liệu thật trong database</h1>
+          <p>Trang này gom Học tập, Bài tập, Kiểm tra và Từ vựng vào một bố cục chung. Các số liệu và danh sách bên dưới được gọi trực tiếp từ API backend.</p>
+          <div class="learning-actions">
+            <a class="btn btn-primary btn-lg" href="#latestLessons">Xem bài học →</a>
+            <a class="btn btn-ghost btn-lg" href="practice.html">Làm bài tập</a>
+          </div>
+        </div>
+        <div class="learning-panel">
+          <h2>Tiến trình hôm nay</h2>
+          <div class="panel-row"><span>Bài học đã xuất bản</span><b id="statLessons">...</b></div>
+          <div class="panel-row"><span>Từ vựng trong kho</span><b id="statVocabulary">...</b></div>
+          <div class="panel-row"><span>Bài kiểm tra</span><b id="statExercises">...</b></div>
+          <div class="panel-row"><span>Ngữ pháp</span><b id="statGrammar">...</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container learning-menu-grid" aria-label="Các khu vực học tập">
+      <a class="learn-card" href="learning.html"><span>📘</span><h3>Học tập</h3><p>Tổng quan lessons, grammars và nội dung mới nhất từ database.</p></a>
+      <a class="learn-card" href="practice.html"><span>🧠</span><h3>Bài tập</h3><p>Ôn từ vựng, ngữ pháp và nội dung đã gắn với bài học.</p></a>
+      <a class="learn-card" href="exercise.html"><span>✅</span><h3>Kiểm tra</h3><p>Làm câu hỏi trắc nghiệm và lưu kết quả học tập.</p></a>
+      <a class="learn-card" href="vocabulary.html"><span>📚</span><h3>Từ vựng</h3><p>Kho từ vựng, phiên âm, nghĩa tiếng Việt và ví dụ từ database.</p></a>
+    </section>
+
+    <section class="container learning-data-section">
+      <div class="section-head">
+        <span class="learning-badge">Dữ liệu mới nhất</span>
+        <h2>Nội dung đang có trong hệ thống</h2>
+      </div>
+      <div class="data-columns">
+        <div class="data-card"><h3>📘 Bài học mới</h3><div id="latestLessons" class="mini-list">Đang tải...</div></div>
+        <div class="data-card"><h3>📚 Từ vựng nổi bật</h3><div id="latestVocabulary" class="mini-list">Đang tải...</div></div>
+        <div class="data-card"><h3>✅ Câu hỏi luyện tập</h3><div id="latestExercises" class="mini-list">Đang tải...</div></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+  <div class="toast-container" id="toast-container"></div>
+  <script src="assets/js/core/includes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/core/utils.js"></script>
+  <script src="assets/js/core/main.js"></script>
+  <script src="assets/js/pages/learning.js"></script>
+</body>
+</html>

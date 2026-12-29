@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EnglishAI — AI Chat</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="assets/css/base.css" rel="stylesheet"/>
+<link href="assets/css/components/header.css" rel="stylesheet"/>
+<link href="assets/css/components/footer.css" rel="stylesheet"/>
+<link href="assets/css/pages/ai-chat.css" rel="stylesheet"/>
+</head>
+<body class="page-ai-chat">
+<div id="site-header"></div>
+<main>
+  <div class="ai-chat-layout">
+    <aside class="chat-sidebar">
+      <div>
+        <h3>🤖 AI Trợ lý tiếng Anh</h3>
+        <p class="sidebar-subtitle">AI hỗ trợ hỏi đáp và học tiếng Anh</p>
+      </div>
+
+      <button class="btn btn-primary btn-sm" id="new-chat-btn" type="button">+ Cuộc trò chuyện mới</button>
+
+      <section class="history-panel">
+        <p class="sidebar-label">Lịch sử gần đây</p>
+        <div id="chat-history-list" class="chat-history-list">
+          <div class="history-loading">Đang tải lịch sử...</div>
+        </div>
+      </section>
+
+      <div class="sidebar-bottom">
+        <button class="btn btn-ghost btn-sm manage-docs-btn" type="button" onclick="window.location.href='documents.html'">📁 Quản lý tài liệu</button>
+      </div>
+    </aside>
+
+    <div class="chat-main">
+      <div class="chat-messages" id="chat-messages" aria-live="polite">
+        <div class="empty-chat" id="empty-chat">
+          <div class="empty-chat-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+          <h2>Hỏi EnglishAI</h2>
+          <p>Đặt câu hỏi bất kỳ để EnglishAI hỗ trợ bạn.</p>
+        </div>
+      </div>
+
+      <form class="chat-input-area" id="chat-form">
+        <div class="chat-input-wrap">
+          <textarea class="chat-textarea" id="chat-input" placeholder="Nhập câu hỏi..." rows="1"></textarea>
+          <div class="chat-input-hint">Enter để gửi · Shift+Enter để xuống dòng</div>
+        </div>
+        <button class="btn btn-primary send-chat-btn" id="send-chat-btn" type="submit" aria-label="Gửi câu hỏi">
+          <svg fill="none" height="18" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" width="18"><path d="M22 2L11 13M22 2L15 22 11 13 2 9l20-7z"></path></svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<div id="site-footer"></div>
+<div class="modal-overlay" id="modal-logout">
+  <div class="modal">
+    <h3>Đăng xuất?</h3>
+    <p>Bạn sẽ được chuyển về trang chủ. Tiến độ học tập của bạn đã được lưu tự động.</p>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal="modal-logout">Hủy</button>
+      <button class="btn btn-danger" onclick="performLogout()">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+<div class="toast-container" id="toast-container"></div>
+<script src="assets/js/core/includes.js"></script>
+<script src="assets/js/core/utils.js"></script>
+<script src="assets/js/core/main.js"></script>
+<script src="assets/js/core/api.js"></script>
+<script src="assets/js/pages/ai-chat.js"></script>
+</body>
+</html>

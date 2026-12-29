@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>EnglishAI — Bài tập</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components/header.css">
+  <link rel="stylesheet" href="assets/css/pages/learning-redesign.css">
+  <style>
+    .exercise-shell{max-width:900px;margin:0 auto;padding:32px 20px 56px}.exercise-toolbar{display:flex;gap:12px;align-items:end;flex-wrap:wrap;margin:22px 0}.exercise-toolbar label{display:grid;gap:6px;font-weight:700}.exercise-toolbar select{min-width:280px;padding:11px 12px;border:1px solid #dbe3ef;border-radius:12px;background:#fff}.exercise-status{padding:18px;border:1px solid #dbe3ef;border-radius:16px;background:#fff;color:#64748b}.exercise-question{margin-top:16px;padding:22px;border:1px solid #dbe3ef;border-radius:18px;background:#fff}.exercise-options{display:grid;gap:10px;margin:16px 0}.exercise-option{display:flex;gap:10px;padding:12px;border:1px solid #dbe3ef;border-radius:12px;cursor:pointer}.exercise-feedback{margin-top:14px;padding:14px;border-radius:12px}.exercise-feedback.correct{background:#dcfce7;color:#166534}.exercise-feedback.wrong{background:#fee2e2;color:#991b1b}.exercise-actions{display:flex;gap:10px;margin-top:14px}.exercise-actions button{padding:10px 14px;border:0;border-radius:12px;font-weight:800;cursor:pointer}.primary-action{background:#2563eb;color:#fff}.secondary-action{background:#eef2ff;color:#1d4ed8}
+  </style>
+</head>
+<body>
+  <div data-include="assets/partials/header.html"></div>
+  <main class="exercise-shell">
+    <section>
+      <span class="hero-tag">✍️ Luyện tập từ dữ liệu thật</span>
+      <h1>Bài tập theo bài học</h1>
+      <p>Chọn lesson để tải câu hỏi từ database. Đáp án đúng chỉ được trả về sau khi bạn nộp câu trả lời.</p>
+    </section>
+
+    <div class="exercise-toolbar">
+      <label>Bài học
+        <select id="exerciseLesson"><option value="">Đang tải bài học...</option></select>
+      </label>
+    </div>
+
+    <div id="exerciseApp" class="exercise-status">Chọn một bài học để bắt đầu.</div>
+  </main>
+
+  <script src="assets/js/core/includes.js"></script>
+  <script src="assets/js/core/api.js"></script>
+  <script src="assets/js/pages/exercise.js"></script>
+</body>
+</html>

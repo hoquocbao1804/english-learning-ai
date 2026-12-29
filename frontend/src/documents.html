@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>EnglishAI — Tài liệu</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect"/>
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+  <link href="assets/css/base.css" rel="stylesheet"/>
+  <link href="assets/css/components/header.css" rel="stylesheet"/>
+  <link href="assets/css/components/footer.css" rel="stylesheet"/>
+  <link href="assets/css/pages/documents.css" rel="stylesheet"/>
+</head>
+<body class="page-documents">
+<div id="site-header"></div>
+<main>
+  <section class="documents-page-shell">
+    <div class="documents-container">
+      <div class="documents-hero">
+        <div>
+          <h1>Quản lý tài liệu học tiếng Anh</h1>
+          <p>Upload PDF, DOCX hoặc TXT, để hệ thống lưu vào database và AI hỗ trợ hỏi đáp dựa trên tài liệu bạn chọn.</p>
+        </div>
+        <button class="doc-primary-btn" id="btn-open-upload"><i class="fa-solid fa-cloud-arrow-up"></i> Upload tài liệu</button>
+      </div>
+
+
+      <div class="documents-tabs" role="tablist">
+        <button class="doc-tab active" data-tab="system" type="button">Tài liệu hệ thống</button>
+        <button class="doc-tab" data-tab="personal" type="button">Tài liệu cá nhân</button>
+        <button class="doc-tab" data-tab="upload" type="button">Upload tài liệu</button>
+      </div>
+
+      <div class="documents-alert" id="documents-alert" hidden></div>
+
+      <section class="upload-view" id="upload-view" hidden>
+        <div class="upload-dropzone" id="documents-dropzone">
+          <input id="documents-file-input" type="file" accept=".pdf,.docx,.txt" multiple/>
+          <div class="upload-icon"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+          <h2>Kéo thả file hoặc click để chọn</h2>
+          <p>Hỗ trợ PDF, DOCX, TXT. Tối đa 20MB mỗi file.</p>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:12px;">
+            <button class="doc-outline-btn" type="button">Chọn file từ máy tính</button>
+          </div>
+        </div>
+        <div class="upload-queue-card" id="upload-queue-card" hidden>
+          <h3>Danh sách upload</h3>
+          <div id="upload-queue"></div>
+        </div>
+      </section>
+
+      <section class="documents-workspace" id="documents-workspace">
+        <div class="documents-list-panel">
+          <div class="documents-summary" id="documents-summary"></div>
+          <div class="documents-list" id="documents-list"></div>
+          <div class="documents-empty" id="documents-empty" hidden>
+            <div><i class="fa-regular fa-folder-open"></i></div>
+            <h3>Chưa có tài liệu phù hợp</h3>
+            <p>Upload tài liệu cá nhân hoặc đổi bộ lọc để tiếp tục học.</p>
+            <button class="doc-primary-btn" id="empty-upload-btn" type="button"><i class="fa-solid fa-plus"></i> Upload tài liệu</button>
+          </div>
+        </div>
+
+        <aside class="ai-panel">
+          <div class="ai-panel-head">
+            <div class="ai-avatar"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <div>
+              <h3>Học với AI</h3>
+              <p>AI trợ giảng tiếng Anh</p>
+            </div>
+          </div>
+          <div class="selected-doc" id="selected-doc" hidden>
+            <i class="fa-regular fa-file-lines"></i>
+            <span id="selected-doc-name"></span>
+            <button id="clear-selected-doc" type="button" aria-label="Bỏ chọn tài liệu"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <div class="chat-messages" id="chat-messages"></div>
+          <form class="chat-form" id="document-chat-form">
+            <input id="document-chat-input" placeholder="Chọn tài liệu để bắt đầu..." autocomplete="off" disabled/>
+            <button type="submit" disabled><i class="fa-solid fa-paper-plane"></i></button>
+          </form>
+          <p class="chat-hint" id="chat-hint">Chọn một tài liệu đã xử lý để hỏi AI.</p>
+        </aside>
+      </section>
+    </div>
+  </section>
+</main>
+<div id="site-footer"></div>
+
+<div class="modal-overlay" id="modal-logout">
+  <div class="modal">
+    <h3>Đăng xuất?</h3>
+    <p>Bạn sẽ được chuyển về trang chủ. Tiến độ học tập của bạn đã được lưu tự động.</p>
+      <div class="modal-actions">
+      <button class="btn btn-ghost" data-close-modal="modal-logout">Hủy</button>
+      <button class="btn btn-danger" onclick="performLogout()">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+<div class="toast-container" id="toast-container"></div>
+<script src="assets/js/core/includes.js"></script>
+<script src="assets/js/core/utils.js"></script>
+<script src="assets/js/core/main.js"></script>
+<script src="assets/js/core/api.js"></script>
+<script type="module" src="assets/js/pages/documents.upload.js"></script>
+<script type="module" src="assets/js/pages/documents.personal.js"></script>
+<script type="module" src="assets/js/pages/documents.system.js"></script>
+<script src="assets/js/pages/documents.tabs.js"></script>
+</body>
+</html>

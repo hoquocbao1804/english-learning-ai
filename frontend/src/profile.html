@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EnglishAI — Hồ sơ</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+<link href="assets/css/base.css" rel="stylesheet"/>
+<link href="assets/css/components/header.css" rel="stylesheet"/>
+<link href="assets/css/components/footer.css" rel="stylesheet"/>
+<link href="assets/css/pages/profile.css" rel="stylesheet"/>
+</head>
+<body class="page-profile">
+<div id="site-header"></div>
+<main>
+<section class="section profile-style-1">
+<div class="container">
+<h2 class="profile-style-2">👤 Hồ sơ cá nhân</h2>
+<div class="profile-grid">
+<div class="profile-card">
+<div class="profile-avatar" id="profile-avatar">--</div>
+<h3 id="profile-name">Đang tải...</h3>
+<p class="email" id="profile-email">--</p>
+
+<div class="profile-info-row"><span>Họ và tên</span><b id="profile-full-name">--</b></div>
+<div class="profile-info-row"><span>Số điện thoại</span><b id="profile-phone">--</b></div>
+<div class="profile-info-row"><span>Trình độ</span><b id="profile-learning-level">--</b></div>
+<div class="profile-info-row"><span>Vai trò</span><b id="profile-role">--</b></div>
+<div class="profile-info-row"><span>Ngày tham gia</span><b id="profile-created-at">--</b></div>
+<div class="profile-style-3">
+<button class="btn btn-primary" type="button" onclick="openEditProfile()">Chỉnh sửa hồ sơ</button>
+<button class="btn btn-ghost" type="button" onclick="openChangePassword()">Đổi mật khẩu</button>
+</div>
+</div>
+<div>
+
+<div class="modal-overlay" id="modal-change-password">
+<div class="modal profile-edit-modal">
+<h3>Đổi mật khẩu</h3>
+<p>Dùng mật khẩu mới để bảo vệ tài khoản của bạn.</p>
+<form id="change-password-form">
+<div class="form-group">
+<label for="current-password-input">Mật khẩu hiện tại</label>
+<input class="form-input" id="current-password-input" name="currentPassword" type="password" minlength="8" autocomplete="current-password" required>
+</div>
+<div class="form-group">
+<label for="new-password-input">Mật khẩu mới</label>
+<input class="form-input" id="new-password-input" name="newPassword" type="password" minlength="8" autocomplete="new-password" required>
+</div>
+<div class="form-group">
+<label for="confirm-password-input">Xác nhận mật khẩu mới</label>
+<input class="form-input" id="confirm-password-input" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required>
+</div>
+<div class="modal-actions">
+<button class="btn btn-ghost" type="button" data-close-modal="modal-change-password">Hủy</button>
+<button class="btn btn-primary" type="submit">Cập nhật mật khẩu</button>
+</div>
+</form>
+</div>
+</div>
+<div class="dash-card profile-style-4">
+<h3 class="profile-style-5">📊 Tổng quan học tập</h3>
+<div class="profile-style-6">
+<div class="profile-style-7">
+<div class="profile-style-8">2</div>
+<div class="profile-style-9">Bài đã học</div>
+</div>
+<div class="profile-style-10">
+<div class="profile-style-11">1h</div>
+<div class="profile-style-12">Tổng thời gian</div>
+</div>
+<div class="profile-style-13">
+<div class="profile-style-14">100</div>
+<div class="profile-style-15">Tài liệu</div>
+</div>
+</div>
+</div>
+<div class="dash-card">
+<h3 class="profile-style-16">⚙️ Cài đặt tài khoản</h3>
+<div class="profile-style-17">
+<div class="profile-style-18">
+<div><strong class="profile-style-19">Thông báo học tập</strong><p class="profile-style-20">Nhận nhắc nhở học tập mỗi ngày</p></div>
+<div class="profile-style-21">
+<div class="profile-style-22"></div>
+</div>
+</div>
+<div class="profile-style-23">
+<div><strong class="profile-style-24">Ngôn ngữ giao diện</strong><p class="profile-style-25">Tiếng Việt</p></div>
+<button class="btn btn-ghost btn-sm" type="button" disabled title="Backend chưa có API lưu ngôn ngữ giao diện">Chưa hỗ trợ</button>
+</div>
+<button class="btn btn-danger profile-style-26" type="button" data-logout>Đăng xuất</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div id="site-footer"></div>
+
+<div class="modal-overlay" id="modal-edit-profile">
+<div class="modal profile-edit-modal">
+<h3>Chỉnh sửa hồ sơ</h3>
+<p>Cập nhật thông tin cá nhân của bạn.</p>
+<form id="edit-profile-form">
+<div class="form-group">
+<label for="profile-name-input">Họ và tên</label>
+<input class="form-input" id="profile-name-input" name="name" type="text" required>
+</div>
+<div class="form-group">
+<label for="profile-email-input">Email</label>
+<input class="form-input" id="profile-email-input" name="email" type="email" readonly>
+</div>
+<div class="form-group">
+<label for="profile-phone-input">Số điện thoại</label>
+<input class="form-input" id="profile-phone-input" name="phone" type="tel" maxlength="20">
+</div>
+<div class="form-group">
+<label>Ảnh đại diện</label>
+<div class="avatar-upload-row">
+<div class="avatar-upload-preview" id="avatar-upload-preview" tabindex="0" role="button" aria-label="Chọn ảnh đại diện">
+<span id="avatar-upload-placeholder"><i class="fa-solid fa-camera"></i></span>
+<img id="avatar-upload-img" alt="Xem trước ảnh đại diện" hidden>
+</div>
+<div class="avatar-upload-actions">
+<button class="btn btn-ghost btn-sm" type="button" id="avatar-upload-btn">Chọn ảnh từ máy</button>
+
+</div>
+<input type="file" id="profile-avatar-file-input" accept="image/jpeg,image/png,image/gif,image/webp" hidden>
+</div>
+</div>
+<div class="modal-actions">
+<button class="btn btn-ghost" type="button" data-close-modal="modal-edit-profile">Hủy</button>
+<button class="btn btn-primary" type="submit">Lưu thay đổi</button>
+</div>
+</form>
+</div>
+</div>
+
+<div class="modal-overlay" id="modal-logout">
+<div class="modal">
+<h3>Đăng xuất?</h3>
+<p>Bạn sẽ được chuyển về trang chủ. Tiến độ học tập của bạn đã được lưu tự động.</p>
+          <div class="modal-actions">
+               <button class="btn btn-ghost" data-close-modal="modal-logout">Hủy</button>
+               <button class="btn btn-danger" onclick="performLogout()">Đăng xuất</button>
+          </div>
+</div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+<script src="assets/js/core/includes.js"></script>
+<script src="assets/js/core/utils.js"></script>
+<script src="assets/js/core/main.js"></script>
+<script src="assets/js/core/api.js"></script>
+<script src="assets/js/core/auth.js"></script>
+<script src="assets/js/pages/profile.js"></script>
+</body>
+</html>

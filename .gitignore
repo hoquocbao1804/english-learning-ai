@@ -1,0 +1,15 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+target/
+uploads/
+.idea/
+.vscode/
+*.iml
+*.log
+*.rar
+*.bak
+.DS_Store
+Thumbs.db

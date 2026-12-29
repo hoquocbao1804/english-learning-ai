@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EnglishAI — Đăng nhập</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/pages/login.css" />
+</head>
+<body class="page-login">
+  <!-- Background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <div class="page-wrapper">
+    <!-- LEFT PANEL -->
+    <aside class="side-panel">
+      <a href="#" class="logo">
+        <span class="logo-icon">🌍</span>
+        <span class="logo-text">EnglishAI</span>
+      </a>
+      <div class="side-content">
+        <div class="badge">⭐ Được tin dùng bởi nhiều người</div>
+        <h1 class="side-title">Học ngôn ngữ <em>nhanh hơn</em> bao giờ hết</h1>
+        <p class="side-sub">Đăng nhập để tiếp tục lộ trình và dữ liệu học tập của chính bạn.</p>
+        <div class="testimonial">
+          <p class="t-quote">"EnglishAI giúp tôi tự tin giao tiếp tiếng Anh chỉ sau 2 tháng!"</p>
+          <div class="t-author">
+            <div class="t-avatar">QB</div>
+            <div>
+              <strong>Quốc Bảo</strong>
+              <span>Học tiếng Anh • TP.HCM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL -->
+    <main class="form-panel">
+      <div class="form-card" id="loginCard">
+        <div class="form-header">
+          <h2>Chào mừng trở lại</h2>
+          <p>Đăng nhập để tiếp tục hành trình học của bạn</p>
+        </div>
+
+        <div class="social-btns">
+          <div id="googleSignInButton" class="google-signin-wrap" aria-label="Đăng nhập với Google"></div>
+        </div>
+
+        <div class="divider"><span>hoặc</span></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field-group">
+            <label for="loginEmail">Email</label>
+            <div class="input-wrap">
+              <span class="input-icon">✉️</span>
+              <input type="email" id="loginEmail" name="email" placeholder="ten@email.com" autocomplete="email"/>
+            </div>
+            <span class="field-error" id="loginEmailErr"></span>
+          </div>
+
+          <div class="field-group">
+            <label for="loginPassword">
+              Mật khẩu
+              <a href="forgot-password.html" class="forgot-link">Quên mật khẩu?</a>
+            </label>
+            <div class="input-wrap">
+              <span class="input-icon">🔒</span>
+              <input type="password" id="loginPassword" name="password" placeholder="Nhập mật khẩu" autocomplete="current-password"/>
+              <button type="button" class="toggle-pw" data-target="loginPassword">👁</button>
+            </div>
+            <span class="field-error" id="loginPasswordErr"></span>
+          </div>
+
+          <div class="remember-row">
+            <label class="checkbox-label">
+              <input type="checkbox" id="rememberMe"/>
+              <span class="checkmark"></span>
+              nhớ tài khoảng
+            </label>
+          </div>
+
+          <button type="submit" class="btn-primary" id="loginBtn">
+            <span class="btn-text">Đăng Nhập</span>
+            <span class="btn-loader hidden"></span>
+          </button>
+
+          <div class="form-footer">
+            Chưa có tài khoản?
+            <a href="register.html" class="link-accent">Đăng ký miễn phí</a>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="success-card hidden" id="loginSuccess">
+        <div class="success-icon">🎉</div>
+        <h3>Đăng nhập thành công!</h3>
+        <p>Chào mừng bạn trở lại. Đang chuyển hướng...</p>
+        <div class="progress-bar"><div class="progress-fill"></div></div>
+      </div>
+    </main>
+  </div>
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<script src="assets/js/core/api.js"></script>
+<script src="assets/js/pages/login.js"></script>
+</body>
+</html>

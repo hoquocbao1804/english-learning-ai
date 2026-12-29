@@ -1,0 +1,152 @@
+<header class="header" role="banner">
+  <div class="header-bg"></div>
+
+  <div class="header-container">
+    <div class="header-inner">
+
+      <!-- LOGO -->
+      <a href="home.html" class="logo" aria-label="AI English Learning">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9.94 14.5 8.5 18l-1.44-3.5L3.5 13l3.56-1.5L8.5 8l1.44 3.5L13.5 13l-3.56 1.5Z"></path>
+            <path d="M17.5 8.5 16.5 11l-1-2.5L13 7.5l2.5-1 1-2.5 1 2.5 2.5 1-2.5 1Z"></path>
+            <path d="M19 18.5 18.5 20l-.5-1.5-1.5-.5 1.5-.5.5-1.5.5 1.5 1.5.5-1.5.5Z"></path>
+          </svg>
+        </div>
+        <span class="logo-text">AI English Learning</span>
+      </a>
+
+      <!-- DESKTOP NAV -->
+      <nav class="desktop-nav" aria-label="Menu chính">
+        <a href="home.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="m3 10.5 9-7 9 7" />
+            <path d="M5 10v10h14V10" />
+            <path d="M9 20v-6h6v6" />
+          </svg>
+          <span>Trang chủ</span>
+        </a>
+        <div class="nav-dropdown">
+          <!-- Non-clickable toggle: shows submenu on hover only -->
+          <button class="nav-link nav-dropdown-toggle" type="button" aria-haspopup="true" aria-expanded="false" aria-disabled="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5z" />
+            </svg>
+            <span>Học tập</span>
+          </button>
+
+          <div class="nav-dropdown-menu">
+            <a href="lessons.html">Bài học</a>
+            <a href="practice.html">Bài tập</a>
+            <!-- <a href="exercise.html">Kiểm tra</a>
+            <a href="vocabulary.html">Từ vựng</a> -->
+          </div>
+        </div>
+        <a href="documents.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <path d="M14 2v6h6" />
+            <path d="M16 13H8" />
+            <path d="M16 17H8" />
+            <path d="M10 9H8" />
+          </svg>
+          <span>Tài liệu</span>
+        </a>
+        <a href="ai-chat.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z" />
+          </svg>
+          <span>AI Chat</span>
+        </a>
+        <a href="reviews.html" class="nav-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M3 3v18h18" />
+            <path d="M18 17V9" />
+            <path d="M13 17V5" />
+            <path d="M8 17v-3" />
+          </svg>
+          <span>Đánh giá</span>
+        </a>
+      </nav>
+
+      <!-- Notifications -->
+      <div class="notification-menu" id="notification-menu">
+        <button id="notification-button" class="notification-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Thông báo">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+          <span id="notification-badge" class="notification-badge" hidden>0</span>
+        </button>
+        <div id="notification-dropdown" class="notification-dropdown" hidden>
+          <div class="notification-head">
+            <strong>Thông báo</strong>
+            <button id="notification-read-all" type="button">Đọc tất cả</button>
+          </div>
+          <div id="notification-list" class="notification-list">
+            <div class="notification-empty">Đang tải thông báo...</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- User avatar + dropdown (replaces CTA) -->
+      <div class="user-menu">
+        <button id="user-menu-button" class="user-avatar-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <span id="header-user-avatar" class="user-avatar-circle" aria-hidden="true">--</span>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+        <div id="user-dropdown" class="user-dropdown" hidden>
+          <a href="profile.html" class="user-link">Xem hồ sơ</a>
+          <a href="dashboard.html" class="user-link">Thống kê</a>
+          <div class="dropdown-divider"></div>
+          <button class="user-logout" type="button" onclick="showLogoutModal && showLogoutModal()">Đăng xuất</button>
+        </div>
+      </div>
+
+      <!-- MOBILE TOGGLE -->
+      <button class="mobile-menu-btn" type="button" aria-label="Mở menu" aria-expanded="false">
+        <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6h16" />
+          <path d="M4 12h16" />
+          <path d="M4 18h16" />
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 6 6 18" />
+          <path d="m6 6 12 12" />
+        </svg>
+      </button>
+
+    </div><!-- /.header-inner -->
+
+    <!-- MOBILE MENU -->
+      <div class="mobile-menu" id="mobile-menu" role="navigation" aria-label="Menu mobile">
+      <nav class="mobile-nav">
+        <a href="home.html" class="mobile-link">🏠 Trang chủ</a>
+        <a href="lessons.html" class="mobile-link">📚 Bài học</a>
+        <a href="practice.html" class="mobile-link">✍️ Bài tập</a>
+        <a href="exercise.html" class="mobile-link">📝 Kiểm tra</a>
+        <a href="vocabulary.html" class="mobile-link">🔤 Từ vựng</a>
+        <a href="documents.html" class="mobile-link">📄 Tài liệu</a>
+        <a href="ai-chat.html" class="mobile-link">🤖 AI Chat</a>
+        <a href="dashboard.html" class="mobile-link">📊 Thống kê</a>
+        <button class="mobile-cta" type="button" onclick="window.location.href='register.html'">Bắt đầu học →</button>
+      </nav>
+    </div>
+
+  </div><!-- /.header-container -->
+</header>
+
+<script src="assets/js/core/header.js" defer></script>
+<script src="assets/js/core/auth.js" defer></script>
+<script src="assets/js/core/notifications.js" defer></script>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Đánh giá</title>
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/header.css">
+    <link rel="stylesheet" href="assets/css/pages/crud.css">
+</head>
+
+<body>
+    <div data-include="assets/partials/header.html"></div>
+    <main class="crud-page">
+        <section class="crud-hero">
+            <div>
+                <h1>⭐ Review / Rating</h1>
+                <p>Người dùng đánh giá bài học, tài liệu hoặc hệ thống.</p>
+            </div>
+        </section>
+        <section class="grid">
+            <form id="review-form" class="card form">
+                <h2 id="review-form-title">Gửi đánh giá</h2>
+                <input type="hidden" name="id">
+                <input type="hidden" name="rating" value="0">
+                <label>Mức đánh giá</label>
+                <div class="review-stars" id="review-stars" role="radiogroup" aria-label="Chọn số sao">
+                    <button type="button" data-rating="1" aria-label="1 sao">★</button>
+                    <button type="button" data-rating="2" aria-label="2 sao">★</button>
+                    <button type="button" data-rating="3" aria-label="3 sao">★</button>
+                    <button type="button" data-rating="4" aria-label="4 sao">★</button>
+                    <button type="button" data-rating="5" aria-label="5 sao">★</button>
+                </div>
+                <label>Loại đánh giá</label>
+                <select name="reviewType" id="review-type" required>
+                    <option value="SYSTEM">SYSTEM — Hệ thống</option>
+                    <option value="LESSON">LESSON — Bài học</option>
+                    <option value="DOCUMENT">DOCUMENT — Tài liệu</option>
+                </select>
+                <label id="lesson-field" hidden>Bài học
+                    <select name="lessonId" id="review-lesson"><option value="">-- Chọn bài học --</option></select>
+                </label>
+                <label id="document-field" hidden>Tài liệu
+                    <select name="documentId" id="review-document"><option value="">-- Chọn tài liệu --</option></select>
+                </label>
+                <label>Tiêu đề<input name="title" maxlength="255" placeholder="Tiêu đề đánh giá"></label>
+                <label>Nội dung<textarea name="comment" rows="5" placeholder="Chia sẻ trải nghiệm của bạn"></textarea></label>
+                <div class="review-form-actions">
+                    <button class="btn" type="submit" id="review-submit">Gửi đánh giá</button>
+                    <button class="btn secondary" type="button" id="review-cancel" hidden>Hủy chỉnh sửa</button>
+                </div>
+            </form>
+            <div class="card">
+                <h2>Đánh giá của tôi</h2>
+                <div id="review-list" class="list"></div>
+            </div>
+        </section>
+    </main>
+    <div class="toast-container" id="toast-container"></div>
+    <script src="assets/js/core/includes.js"></script>
+    <script src="assets/js/core/api.js"></script>
+    <script src="assets/js/pages/reviews.js"></script>
+</body>
+
+</html>
